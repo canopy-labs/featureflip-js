@@ -65,7 +65,19 @@ export function createNodePlatform(): Platform {
     },
 
     async fetch(url: string, init?: RequestInit): Promise<Response> {
-      return globalThis.fetch(url, init);
+      // Always carry a signal (#6341). Next.js replaces `globalThis.fetch` with a
+      // wrapper that memoizes GETs for the lifetime of a request, and the SDK's
+      // stream listeners and poll timer inherit the async context of whatever
+      // first initialised the client. Created inside a Server Component, every
+      // refetch after the first was answered from that finished request's memo:
+      // the flag kept serving its old value with no error. A request with a
+      // `signal` is Next's documented opt-out (next/dist/server/lib/dedupe-fetch);
+      // `cache: 'no-store'` is not, as it is no part of the memo key, and it would
+      // also force the calling route dynamic. This signal never aborts.
+      return globalThis.fetch(url, {
+        ...init,
+        signal: init?.signal ?? new AbortController().signal,
+      });
     },
 
     // Kept for callers that read it; the core sends the full identity (with any

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.20.1 — 2026-12-02
+
+### Fixed
+
+- In Next.js, a client first created inside a request (a Server Component, Route Handler or `getServerSideProps`) now applies every flag change. It used to apply the first change after connecting and silently drop the rest: Next.js memoizes `fetch` per request, and the SDK's refetches ran inside the request that created the client, so they were answered from that memo. The Node platform now sends every request with an `AbortSignal`, which Next.js does not memoize. (#6341)
+
 ## 2.20.0 — 2026-11-18
 
 ### Changed
