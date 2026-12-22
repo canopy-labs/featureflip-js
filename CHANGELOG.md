@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.20.2 — 2026-12-22
+
+### Added
+
+- A benchmark you can run from this repository: `npm run bench`. It times in-process flag evaluation on five flags, from a plain boolean to one gated on prerequisites, and prints the median and p99 for each. Results are at https://featureflip.io/docs/sdks/benchmarks/.
+
+### Changed
+
+- The minimum `eventsource` version is now 5.1.7 (was 5.1.5).
+
 ## 2.20.1 — 2026-12-02
 
 ### Fixed
