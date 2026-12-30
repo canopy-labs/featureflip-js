@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.22.0 — 2026-12-30
+
+### Changed
+
+- Republished in lockstep with `@featureflip/edge` 2.22.0. This package has no source changes of its own. Recorded here because the npm release tag publishes all five JavaScript packages at a single version.
+
 ## 2.21.0 — 2026-12-29
 
 ### Changed
